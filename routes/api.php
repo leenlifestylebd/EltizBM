@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\BotAccountingController;
 use App\Http\Controllers\Api\BotApiController;
 use App\Http\Controllers\Api\FacebookInboxController;
 use App\Http\Controllers\FacebookWebhookController;
+use App\Http\Controllers\FbWebhookNotifyController;
 use Illuminate\Support\Facades\Route;
 
 // Credentials and scope are managed by each business in Settings > API & Automation.
@@ -36,3 +37,7 @@ Route::prefix('v1/bot')->middleware(['bot.token', 'throttle:bot-api'])->group(fu
 
 Route::get('/webhooks/facebook', [FacebookWebhookController::class, 'verify']);
 Route::post('/webhooks/facebook', [FacebookWebhookController::class, 'receive']);
+
+Route::get('/fb-webhook', [FbWebhookNotifyController::class, 'verify']);
+Route::post('/fb-webhook', [FbWebhookNotifyController::class, 'receive']);
+Route::get('/fb-webhook/events', [FbWebhookNotifyController::class, 'events']);
